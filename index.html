@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STEM Land & Waste Management Quiz</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f4f7;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .quiz-container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 700px;
+    width: 90%;
+  }
+  h1 { text-align: center; }
+  .question { font-weight: 600; margin-bottom: 10px; }
+  .option { margin: 8px 0; }
+  button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover { background-color: #0056b3; }
+  .hidden { display: none; }
+  .result { text-align: center; }
+</style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🌿 STEM Quiz: Land & Waste Management / Manajemen Lahan & Limbah</h1>
+    <div id="quiz"></div>
+    <div style="text-align:center; margin-top:20px;">
+      <button id="nextBtn">Next ➡️</button>
+      <button id="submitBtn" class="hidden">Submit Quiz</button>
+      <button id="restartBtn" class="hidden">Restart 🔁</button>
+    </div>
+    <div id="result" class="result"></div>
+  </div><script>
+const quizData = [
+  {
+    q: "1. Which of the following contributes most to soil degradation? / Faktor apa yang paling berkontribusi terhadap degradasi tanah?",
+    options: ["A. Deforestation / Deforestasi", "B. Overgrazing / Penggembalaan berlebihan", "C. Reforestation / Penghijauan", "D. Mulching / Penutupan tanah"],
+    correct: [0,1]
+  },
+  {
+    q: "2. What is the best approach to reduce household waste? / Pendekatan terbaik untuk mengurangi limbah rumah tangga adalah?",
+    options: ["A. Reduce consumption / Mengurangi konsumsi", "B. Reuse and recycle / Gunakan ulang dan daur ulang", "C. Open dumping / Pembuangan terbuka", "D. Composting / Pengomposan"],
+    correct: [0,1,3]
+  },
+  {
+    q: "3. Major gases emitted from landfills include: / Gas utama yang dilepaskan dari tempat pembuangan akhir meliputi:",
+    options: ["A. Methane / Metana", "B. Nitrogen / Nitrogen", "C. Carbon dioxide / Karbon dioksida", "D. Oxygen / Oksigen"],
+    correct: [0,2]
+  },
+  {
+    q: "4. Which practices help reduce soil erosion? / Praktik apa yang membantu mengurangi erosi tanah?",
+    options: ["A. Terracing / Terasering", "B. Overcropping / Penanaman berlebihan", "C. Crop rotation / Rotasi tanaman", "D. Burning fields / Membakar lahan"],
+    correct: [0,2]
+  },
+  {
+    q: "5. The 3R concept stands for: / Konsep 3R berarti:",
+    options: ["A. Reduce", "B. Reuse", "C. Recycle", "D. Reclaim"],
+    correct: [0,1,2]
+  },
+  {
+    q: "6. Which pollutants are often found in e-waste? / Polutan apa yang sering ditemukan pada limbah elektronik?",
+    options: ["A. Lead / Timbal", "B. Mercury / Raksa", "C. Aluminum / Aluminium", "D. Cadmium / Kadmium"],
+    correct: [0,1,3]
+  },
+  {
+    q: "7. Which of the following is a waste-to-energy method? / Metode berikut yang termasuk pengolahan limbah menjadi energi adalah:",
+    options: ["A. Incineration / Insinerasi", "B. Gasification / Gasifikasi", "C. Composting / Pengomposan", "D. Pyrolysis / Pirolisis"],
+    correct: [0,1,3]
+  },
+  {
+    q: "8. Best practices to reduce plastic pollution include: / Praktik terbaik untuk mengurangi polusi plastik meliputi:",
+    options: ["A. Open dumping / Pembuangan terbuka", "B. Recycling / Daur ulang", "C. Proper segregation / Pemisahan yang benar", "D. Using biodegradable materials / Menggunakan bahan biodegradable"],
+    correct: [1,2,3]
+  },
+  {
+    q: "9. Which are examples of municipal solid waste? / Contoh limbah padat perkotaan termasuk:",
+    options: ["A. Food waste / Limbah makanan", "B. Plastics / Plastik", "C. Metal scraps / Potongan logam", "D. Radioactive waste / Limbah radioaktif"],
+    correct: [0,1,2]
+  },
+  {
+    q: "10. Desertification leads to: / Penggurunan menyebabkan:",
+    options: ["A. Loss of soil fertility / Hilangnya kesuburan tanah", "B. Flooding / Banjir", "C. Reduced agricultural productivity / Produktivitas pertanian menurun", "D. Expansion of dry areas / Perluasan area kering"],
+    correct: [0,2,3]
+  }
+];
+
+// Shuffle questions randomly
+const shuffled = quizData.sort(() => Math.random() - 0.5);
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = shuffled[current];
+  const quizDiv = document.getElementById('quiz');
+  quizDiv.innerHTML = `<div class='question'>${q.q}</div>`;
+  q.options.forEach((opt, i) => {
+    quizDiv.innerHTML += `<div class='option'><label><input type='checkbox' name='option' value='${i}'> ${opt}</label></div>`;
+  });
+}
+
+function checkAnswer() {
+  const selected = [...document.querySelectorAll('input[name="option"]:checked')].map(x => parseInt(x.value));
+  const correct = shuffled[current].correct;
+  const isCorrect = correct.length === selected.length && correct.every(v => selected.includes(v));
+  if (isCorrect) score++;
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  checkAnswer();
+  current++;
+  if (current < shuffled.length) {
+    loadQuestion();
+  } else {
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('nextBtn').classList.add('hidden');
+    document.getElementById('submitBtn').classList.remove('hidden');
+  }
+});
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  document.getElementById('result').innerHTML = `<h2>Your Score: ${score}/${shuffled.length}</h2>`;
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('restartBtn').classList.remove('hidden');
+});
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  location.reload();
+});
+
+loadQuestion();
+</script></body>
+</html>
